@@ -34,7 +34,7 @@ const Achievement = () => {
       id: 4,
       title: "Network Security Specialist",
       date: "2024",
-      image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Intermediate Cybersecurity + AI Essentials - DEX - Google - Nasional_page-0001.webp",
+      image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Intermediate Cybersecurity and AI Essentials - DEX - Google - Nasional_page-0001.webp",
       description: "Advanced Network Security Certification"
     },
     {
