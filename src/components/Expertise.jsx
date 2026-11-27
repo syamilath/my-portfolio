@@ -74,18 +74,18 @@ export default function ExpertiseSection() {
   // Handle wheel scroll dengan debounce dan threshold
   useEffect(() => {
     let scrollAccumulator = 0;
-    
+
     const handleWheel = (e) => {
       // Hanya prevent default jika cursor ada di dalam container
       if (!isHovering) return;
-      
+
       if (isScrolling) {
         e.preventDefault();
         return;
       }
 
       e.preventDefault();
-      
+
       // Akumulasi scroll untuk mengurangi sensitivitas
       scrollAccumulator += e.deltaY;
 
@@ -169,26 +169,39 @@ export default function ExpertiseSection() {
   return (
     <div
       ref={containerRef}
-      className="h-screen bg-black overflow-hidden relative " style={{ marginTop: "-130px" }}
+      className="h-screen bg-black overflow-hidden relative "
+      style={{ marginTop: "-130px" }}
     >
       {/* Header - Fixed */}
       <div className="absolute top-0 left-0 right-0 z-20 pt-12 pb-6 px-8">
         <div className="text-center">
-          <p className="text-lg text-[#C3874C] uppercase tracking-wider mb-2">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="text-lg text-[#C3874C] uppercase tracking-wider mb-2"
+          >
             Expertise
           </p>
-          <h1 className="text-3xl md:text-4xl font-bold text-white">
+          <h1
+            data-aos="fade-up"
+            data-aos-delay="200"
+            className="text-3xl md:text-4xl font-bold text-white"
+          >
             My Journey & Experience
           </h1>
         </div>
       </div>
 
       {/* Scrollable Content Area */}
-      <div className="h-full flex items-center justify-center px-8 pt-32 pb-24 mt-10">
+      <div
+        data-aos="fade-up"
+        data-aos-delay="300"
+        className="h-full flex items-center justify-center px-8 pt-32 pb-24 mt-10"
+      >
         <div className="max-w-4xl w-full relative h-full flex items-center">
           {/* Content Cards Container */}
-          <div 
-            className="w-full relative" 
+          <div
+            className="w-full relative"
             style={{ height: "500px" }}
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
@@ -274,8 +287,7 @@ export default function ExpertiseSection() {
       {/* Navigation Controls - Fixed Bottom */}
       <div className="absolute bottom-0 left-0 right-0 z-20 pb-8 px-8 to-transparent">
         <div className="max-w-4xl mx-auto">
-          <div className="flex items-center justify-between">
-          </div>
+          <div className="flex items-center justify-between"></div>
 
           {/* Counter & Instructions */}
           <div className="text-center">

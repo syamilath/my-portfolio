@@ -30,7 +30,11 @@ const About = () => {
       <div className="container mx-auto max-w-7xl relative z-10 w-full">
         <div className="grid md:grid-cols-2 gap-4 md:gap-12 lg:gap-10 xl:gap-18 items-center mr-0 md:mr-40">
           {/* Image Section */}
-          <div className="relative flex justify-center md:justify-end -mt-15 md:mb-0">
+          <div
+            data-aos="fade-right"
+            data-aos-delay="100"
+            className="relative flex justify-center md:justify-end -mt-15 md:mb-0"
+          >
             <div className="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-md">
               {/* Cahaya lembut di belakang foto */}
               <div className="absolute inset-0 flex items-center justify-center">
@@ -53,11 +57,19 @@ const About = () => {
 
           {/* Text Section */}
           <div className="text-center md:text-left md:pl-4 lg:pl-4 w-full max-w-full md:max-w-[600px] lg:max-w-[650px] -mt-4 md:mt-0">
-            <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 md:mb-8">
+            <h2
+              data-aos="fade-left"
+              data-aos-delay="150"
+              className="text-white text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 md:mb-8"
+            >
               Who Am I?
             </h2>
 
-            <div className="space-y-4 text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 px-2 sm:px-0">
+            <div
+              data-aos="fade-left"
+              data-aos-delay="250"
+              className="space-y-4 text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 px-2 sm:px-0"
+            >
               <TextType
                 text={[ 
                   `Let me introduce myself, my name is Syamil Athalla Rahman, I am a student of SMKN 1 Cibinong. As an individual who continues to learn and develop, I am currently exploring various fields in information technology to find my passion. I have tried various disciplines, including web programming, network engineering, system administration, and cybersecurity.. `,      
@@ -70,7 +82,11 @@ const About = () => {
             </div>
 
             {/* Button Section */}
-            <div className="flex justify-center md:justify-start px-2 sm:px-0">
+            <div
+              data-aos="fade-up"
+              data-aos-delay="350"
+              className="flex justify-center md:justify-start px-2 sm:px-0"
+            >
               <a
                 href=""
                 download

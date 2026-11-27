@@ -1,11 +1,12 @@
 import { useRef, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   motion,
   useMotionValue,
   useSpring,
   AnimatePresence,
 } from "motion/react";
-import { X } from "lucide-react";
+import { X, Github, ExternalLink, FileText } from "lucide-react";
 
 const springValues = {
   damping: 30,
@@ -16,6 +17,7 @@ const springValues = {
 function ProjectCard({
   title,
   subtitle,
+  category,
   image,
   color = "#C3874C",
   description,
@@ -149,8 +151,8 @@ function ProjectCard({
                 {title}
               </h3>
             </div>
-            <div className="text-sm font-semibold opacity-70 text-[#C3874C]">
-              XYZ
+            <div className="font-mono text-xs font-semibold tracking-wider uppercase text-[#C3874C] shrink-0 ml-3">
+              {category}
             </div>
           </div>
 
@@ -177,6 +179,31 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const autoSlideIntervalRef = useRef(null);
+
+  // Lock page scroll (including GSAP ScrollSmoother) and allow Escape to close modal
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const smoother = window.__gsap_smoother;
+    if (smoother && typeof smoother.paused === "function") {
+      smoother.paused(true);
+    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      if (smoother && typeof smoother.paused === "function") {
+        smoother.paused(false);
+      }
+    };
+  }, [selectedProject]);
 
   // Auto-slide effect
   useEffect(() => {
@@ -252,72 +279,88 @@ export default function App() {
     {
       title: "AntaraBogor : Web-Based News Management Platform",
       subtitle: "News Website",
-      image: "/project/web_berita/1.png",
+      category: "WEB · 2025",
+      image: "/project/web_berita/1.webp",
       images: [
-        "/project/web_berita/1.png",
-        "/project/web_berita/2.png",
-        "/project/web_berita/3.png",
-        "/project/web_berita/4.png",
-        "/project/web_berita/5.png",
+        "/project/web_berita/1.webp",
+        "/project/web_berita/2.webp",
+        "/project/web_berita/3.webp",
+        "/project/web_berita/4.webp",
+        "/project/web_berita/5.webp",
       ],
-     description:
-  "AntaraBogor is an integrated digital news platform that combines an easy-to-use content management system with real-time information delivery. Beyond serving as a backend article management tool, the website is designed as a modern public news portal that delivers up-to-date and reliable news to the public through breaking news features and dynamic content categories.",
-
-technologies: ["Next.js", "Node.js", "MySQL", "Tailwind CSS"],
-
-features: [
-  "Interactive dashboard for monitoring visitor statistics",
-  "Content Management System (CMS) with a rich text editor",
-  "Real-time news delivery through a Breaking News feature",
-  "Fully responsive design for seamless access across all devices",
-],
-
+      description:
+        "AntaraBogor is an integrated digital news platform that combines an easy-to-use content management system with real-time information delivery. Beyond serving as a backend article management tool, the website is designed as a modern public news portal that delivers up-to-date and reliable news to the public through breaking news features and dynamic content categories.",
+      technologies: ["Next.js", "Node.js", "MySQL", "Tailwind CSS"],
+      features: [
+        "Interactive dashboard for monitoring visitor statistics",
+        "Content Management System (CMS) with a rich text editor",
+        "Real-time news delivery through a Breaking News feature",
+        "Fully responsive design for seamless access across all devices",
+      ],
+      githubUrl: "https://github.com/syamilath",
+      demoUrl: "",
+      docUrl: "",
     },
     {
       title: "Heritage-Shop: A Modern Automotive E-Commerce Solution",
-      subtitle: "e-commerce website",
-      image:
-        "/project/web_ecomerce/1.png",
+      subtitle: "E-Commerce Website",
+      category: "WEB · 2024",
+      image: "/project/web_ecomerce/1.webp",
       images: [
-        "/project/web_ecomerce/1.png",
-        "/project/web_ecomerce/2.png",
-        "/project/web_ecomerce/3.png",
-        "/project/web_ecomerce/4.png",
-        "/project/web_ecomerce/5.png",
+        "/project/web_ecomerce/1.webp",
+        "/project/web_ecomerce/2.webp",
+        "/project/web_ecomerce/3.webp",
+        "/project/web_ecomerce/4.webp",
+        "/project/web_ecomerce/5.webp",
       ],
-      description: 
-  "Heritage-Shop is a modern automotive e-commerce platform dedicated to motorcycle enthusiasts, seamlessly blending retro aesthetics with a contemporary digital shopping experience. The website serves as both a high-end product showcase and an efficient marketplace, providing users with in-depth technical specifications of vehicle components and a streamlined checkout process for a diverse range of models.",
+      description:
+        "Heritage-Shop is a modern automotive e-commerce platform dedicated to motorcycle enthusiasts, seamlessly blending retro aesthetics with a contemporary digital shopping experience. The website serves as both a high-end product showcase and an efficient marketplace, providing users with in-depth technical specifications of vehicle components and a streamlined checkout process for a diverse range of models.",
       technologies: ["Bootstrap", "PHP", "MySQL"],
-features: [
-  "Interactive product catalog featuring real-time pricing for various motorcycle models",
-  "Dynamic 'Future Product' section for upcoming inventory and trend monitoring",
-  "Responsive UI/UX optimized for seamless navigation across all digital devices",
-],
+      features: [
+        "Interactive product catalog featuring real-time pricing for various motorcycle models",
+        "Dynamic 'Future Product' section for upcoming inventory and trend monitoring",
+        "Responsive UI/UX optimized for seamless navigation across all digital devices",
+      ],
+      githubUrl: "https://github.com/syamilath",
+      demoUrl: "",
+      docUrl: "",
     },
     {
       title: "Anti-Bobol Server: Advanced Multi-Layered Security Hardening on Ubuntu 22.04",
       subtitle: "Cybersecurity",
-      image:
-        "/project/server/1.png",
+      category: "CYBERSEC · 2025",
+      image: "/project/server/1.webp",
       images: [
-        "/project/server/1.png",
-        "/project/server/2.png",
-        "/project/server/3.png",
-        "/project/server/4.png",
-        "/project/server/5.png",
-        "/project/server/6.png",
-        "/project/server/7.png",
+        "/project/server/1.webp",
+        "/project/server/2.webp",
+        "/project/server/3.webp",
+        "/project/server/4.webp",
+        "/project/server/5.webp",
+        "/project/server/6.webp",
+        "/project/server/7.webp",
       ],
-     description: 
-  "This project implements a comprehensive 'Defense in Depth' strategy on Ubuntu Server 22.04 to create a high-security environment resistant to Brute Force attacks, web exploits, and Denial of Service (DoS). By layering network filtering, intrusion prevention, and full disk encryption, the system acts as a digital fortress protecting critical data from both remote cyber threats and physical theft.(https://docs.google.com/document/d/1SUn2D-iq18SbtDx4lhWicgoRTUtt1iKHtGcBbwHxJOw/edit?usp=sharing)",
-technologies: ["Ubuntu Server 22.04 LTS", "Suricata (IDS/IPS)", "Fail2Ban", "UFW Firewall", "LUKS Encryption", "Apache2 (Mod_Evasive)", "SSH-keygen"],
-features: [
-  "Data Confidentiality: Secured physical data protection using LUKS Full Disk Encryption.",
-  "Network Filtering: Implementation of a Stateful Firewall (UFW) that restricts access to essential ports only (80, 443, 2025) while closing standard SSH port 22.",
-  "Intrusion Prevention System: Real-time detection and blocking of malicious traffic patterns like SQL Injection and XSS using Suricata.",
-  "Automated Ban System: Proactive Brute Force protection via Fail2Ban, which automatically blocks attacking IPs based on system logs.",
-  "Web Hardening: DoS mitigation through Mod_Evasive and implementation of Web Security Headers to prevent client-side attacks like Clickjacking.",
-],
+      description:
+        "This project implements a comprehensive 'Defense in Depth' strategy on Ubuntu Server 22.04 to create a high-security environment resistant to Brute Force attacks, web exploits, and Denial of Service (DoS). By layering network filtering, intrusion prevention, and full disk encryption, the system acts as a digital fortress protecting critical data from both remote cyber threats and physical theft.",
+      technologies: [
+        "Ubuntu Server 22.04 LTS",
+        "Suricata (IDS/IPS)",
+        "Fail2Ban",
+        "UFW Firewall",
+        "LUKS Encryption",
+        "Apache2 (Mod_Evasive)",
+        "SSH-keygen",
+      ],
+      features: [
+        "Data Confidentiality: Secured physical data protection using LUKS Full Disk Encryption.",
+        "Network Filtering: Implementation of a Stateful Firewall (UFW) that restricts access to essential ports only (80, 443, 2025) while closing standard SSH port 22.",
+        "Intrusion Prevention System: Real-time detection and blocking of malicious traffic patterns like SQL Injection and XSS using Suricata.",
+        "Automated Ban System: Proactive Brute Force protection via Fail2Ban, which automatically blocks attacking IPs based on system logs.",
+        "Web Hardening: DoS mitigation through Mod_Evasive and implementation of Web Security Headers to prevent client-side attacks like Clickjacking.",
+      ],
+      githubUrl: "https://github.com/syamilath",
+      demoUrl: "",
+      docUrl:
+        "https://docs.google.com/document/d/1SUn2D-iq18SbtDx4lhWicgoRTUtt1iKHtGcBbwHxJOw/edit?usp=sharing",
     },
   ];
 
@@ -327,12 +370,18 @@ features: [
         {/* Header */}
         <div className="text-center mb-16">
           <h1
+            data-aos="fade-up"
+            data-aos-delay="100"
             className="text-4xl md:text-5xl font-bold text-white mb-4"
             style={{ color: "#C3874C" }}
           >
             PROJECT SHOWCASE
           </h1>
-          <p className="text-[#fff] text-lg md:text-xl">
+          <p
+            data-aos="fade-up"
+            data-aos-delay="200"
+            className="text-[#fff] text-lg md:text-xl"
+          >
             Just a simple example. There are still many things that need to be
             improved.
           </p>
@@ -341,16 +390,21 @@ features: [
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
-            <ProjectCard
+            <div
               key={index}
-              {...project}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setSelectedProject(project);
-                setCurrentImageIndex(0);
-              }}
-            />
+              data-aos="fade-up"
+              data-aos-delay={200 + index * 150}
+            >
+              <ProjectCard
+                {...project}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setSelectedProject(project);
+                  setCurrentImageIndex(0);
+                }}
+              />
+            </div>
           ))}
         </div>
 
@@ -360,30 +414,32 @@ features: [
         </div>
       </div>
 
-      {/* Project Detail Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-lg p-4 md:mt-[1800px]"
-          >
-            <motion.div
-              initial={{ scale: 0.8, y: 50 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.8, y: 50 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl max-h-[85vh] md:max-h-[70vh] overflow-y-auto rounded-3xl"
-              style={{
-                border: "1px solid rgba(255,255,255,0.15)",
-                msOverflowStyle: "none",
-                scrollbarWidth: "none",
-                WebkitOverflowScrolling: "touch",
-              }}
-            >
+      {/* Project Detail Modal (rendered via Portal outside ScrollSmoother) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedProject && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelectedProject(null)}
+                className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 backdrop-blur-lg p-4"
+              >
+                <motion.div
+                  initial={{ scale: 0.92, y: 30 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.92, y: 30 }}
+                  transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-black"
+                  style={{
+                    border: "1px solid rgba(255,255,255,0.15)",
+                    msOverflowStyle: "none",
+                    scrollbarWidth: "none",
+                    WebkitOverflowScrolling: "touch",
+                  }}
+                >
               {/* Modal Card Background (match ProjectCard) */}
 
               {/* Border/Glow */}
@@ -559,12 +615,53 @@ features: [
                   </div>
                 </div>
 
-                {/* CTA Button */}
+                {/* CTA Buttons */}
+                {(selectedProject.docUrl ||
+                  selectedProject.demoUrl ||
+                  selectedProject.githubUrl) && (
+                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3">
+                    {selectedProject.docUrl && (
+                      <a
+                        href={selectedProject.docUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C3874C] text-black text-sm font-semibold hover:bg-[#D49A60] active:scale-[0.98] transition-all"
+                      >
+                        <FileText className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Read Documentation</span>
+                      </a>
+                    )}
+                    {selectedProject.demoUrl && (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C3874C] text-black text-sm font-semibold hover:bg-[#D49A60] active:scale-[0.98] transition-all"
+                      >
+                        <ExternalLink className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Live Demo</span>
+                      </a>
+                    )}
+                    {selectedProject.githubUrl && (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/15 text-white text-sm font-medium hover:border-[#C3874C]/60 hover:text-[#C3874C] active:scale-[0.98] transition-all"
+                      >
+                        <Github className="w-4 h-4" strokeWidth={1.75} />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+        )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Instagram, Linkedin, Mail, Check, Send } from 'lucide-react';
+import { Instagram, Linkedin, Mail, Github, Check, Send } from 'lucide-react';
 import scrollToSection from '@/lib/scrollTo';
 
 const Contact = ({ setActiveSection }) => {
@@ -69,11 +69,28 @@ const Contact = ({ setActiveSection }) => {
       <section className="min-h-screen flex items-center justify-center px-4 py-20 bg-black">
         <div className="container mx-auto max-w-4xl">
           <div className="mb-12 text-center">
-            <p className="text-[#C3874C] text-sm font-medium tracking-widest mb-4">GET IN TOUCH</p>
-            <h2 className="text-5xl font-bold text-white">Lets Work Together</h2>
+            <p
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="text-[#C3874C] text-sm font-medium tracking-widest mb-4"
+            >
+              GET IN TOUCH
+            </p>
+            <h2
+              data-aos="fade-up"
+              data-aos-delay="200"
+              className="text-5xl font-bold text-white"
+            >
+              Lets Work Together
+            </h2>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form
+            onSubmit={handleSubmit}
+            data-aos="fade-up"
+            data-aos-delay="300"
+            className="space-y-6"
+          >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <input
                 type="text"
@@ -200,7 +217,11 @@ const Contact = ({ setActiveSection }) => {
 
       {/* Footer Section */}
       <footer className="bg-[#18181B] border-t border-zinc-900 py-6 px-4 leading-tight">
-        <div className="container mx-auto max-w-6xl">
+        <div
+          data-aos="fade-up"
+          data-aos-delay="150"
+          className="container mx-auto max-w-6xl"
+        >
           <div className="flex flex-col items-center space-y-8  leading-[0.3]">
             {/* Logo/Brand */}
             <h3 className="text-2xl font-bold text-[#C3874C] tracking-wider">SATHALLA.</h3>
@@ -216,13 +237,38 @@ const Contact = ({ setActiveSection }) => {
 
             {/* Social Media Icons */}
             <div className="flex gap-6">
-              <a href="https://www.instagram.com/syamil.athalla" className="text-white hover:text-[#C3874C] transition-colors">
+              <a
+                href="https://github.com/syamilath"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="text-white hover:text-[#C3874C] transition-colors"
+              >
+                <Github size={24} />
+              </a>
+              <a
+                href="https://www.instagram.com/syamil.athalla"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="text-white hover:text-[#C3874C] transition-colors"
+              >
                 <Instagram size={24} />
               </a>
-              <a href="https://www.linkedin.com/in/syamil-athalla-rahman-0962162b8" className="text-white hover:text-[#C3874C] transition-colors">
+              <a
+                href="https://www.linkedin.com/in/syamil-athalla-rahman-0962162b8"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-white hover:text-[#C3874C] transition-colors"
+              >
                 <Linkedin size={24} />
               </a>
-              <a href="mailto:syamilathalla@gmail.com" className="text-white hover:text-[#C3874C] transition-colors">
+              <a
+                href="mailto:syamilathalla@gmail.com"
+                aria-label="Email"
+                className="text-white hover:text-[#C3874C] transition-colors"
+              >
                 <Mail size={24} />
               </a>
             </div>

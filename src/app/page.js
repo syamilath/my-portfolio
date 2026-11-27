@@ -8,12 +8,14 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import ExpertiseSection from "@/components/Expertise";
 import ScrollSmootherWrapper from "@/components/ScrollSmootherWrapper";
+import AOSInit from "@/components/AOSInit";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home");
 
   return (
     <main className="min-h-screen bg-[#0D0D0D]">
+      <AOSInit />
       <Navbar
         activeSection={activeSection}
         setActiveSection={setActiveSection}
