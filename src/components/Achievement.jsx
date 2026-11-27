@@ -18,10 +18,10 @@ const Achievement = () => {
     },
     {
       id: 2,
-      title: "Network Security Specialist",
-      date: "2024",
-      image: "/certificate/3.webp",
-      description: "Advanced Network Security Certification"
+      title: "Cyber Sentrix",
+      date: "02/CNT/1/25",
+      image: "/certificate/Coursera DJDX2DAXE8XN_page-0001.webp",
+      description: "Achievement in Cybersecurity Excellence"
     },
     {
       id: 3,
@@ -32,80 +32,104 @@ const Achievement = () => {
     },
     {
       id: 4,
+      title: "Network Security Specialist",
+      date: "2024",
+      image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Intermediate Cybersecurity + AI Essentials - DEX - Google - Nasional_page-0001.webp",
+      description: "Advanced Network Security Certification"
+    },
+    {
+      id: 5,
+      title: "Network Security Specialist",
+      date: "2024",
+      image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Final Courses and Certificate Cybersecurity - DEX - Google - Nasional_page-0001.webp",
+      description: "Advanced Network Security Certification"
+    },
+    {
+      id: 6,
+      title: "Network Security Specialist",
+      date: "2024",
+      image: "/certificate/Coursera EARYLNYKM7MR_page-0001.webp",
+      description: "Advanced Network Security Certification"
+    },
+    {
+      id: 7,
+      title: "Network Security Specialist",
+      date: "2024",
+      image: "/certificate/oscar.webp",
+      description: "Advanced Network Security Certification"
+    },
+    {
+      id: 8,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/IMG_0381.webp",
       description: "Full Stack Development Certification"
     },
     {
-      id: 5,
+      id: 9,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/Certificate of Attendance (RH124-9.3)_page-0001.webp",
       description: "Full Stack Development Certification"
     },
     {
-      id: 6,
+      id: 10,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/sertifikat_course_251_4255903_230225141030_page-0001.webp",
       description: "Full Stack Development Certification"
     },
     {
-      id: 7,
+      id: 11,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/Syamil Athalla Rahman.webp",
       description: "Full Stack Development Certification"
     },
     {
-      id: 8,
+      id: 12,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/cyber_jawara.webp",
       description: "Full Stack Development Certification"
     },
     {
-      id: 9,
+      id: 13,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/1751943963903_page-0001.webp",
       description: "Full Stack Development Certification"
     },
     {
-      id: 10,
+      id: 14,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/cybersentrix.webp",
       description: "Full Stack Development Certification"
     },
-
-     {
-      id: 11,
+    {
+      id: 15,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/udemy.webp",
       description: "Full Stack Development Certification"
     },
-
-     {
-      id: 12,
-      title: "Web Development Ex–cellence",
+    {
+      id: 16,
+      title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/7.webp",
       description: "Full Stack Development Certification"
     },
-
-     {
-      id: 13,
+    {
+      id: 17,
       title: "Web Development Excellence",
       date: "2024",
       image: "/certificate/digiup.webp",
       description: "Full Stack Development Certification"
     },
-
     {
-      id: 14,
+      id: 18,
       title: "Cyber Security",
       date: "2024",
       image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Basic Cyber Security untuk Siswa SMA_Sederajat_page-0001.webp",
