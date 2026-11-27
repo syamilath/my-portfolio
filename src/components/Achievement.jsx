@@ -13,70 +13,70 @@ const Achievement = () => {
       id: 1,
       title: "Cyber Sentrix",
       date: "02/CNT/1/25",
-      image: "/certificate/syamil.jpg",
+      image: "/certificate/syamil.webp",
       description: "Achievement in Cybersecurity Excellence"
     },
     {
       id: 2,
       title: "Network Security Specialist",
       date: "2024",
-      image: "/certificate/3.png",
+      image: "/certificate/3.webp",
       description: "Advanced Network Security Certification"
     },
     {
       id: 3,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/Sertifikat - Syamil Athalla Rahman 2_page-0001 (1).jpg",
+      image: "/certificate/Sertifikat - Syamil Athalla Rahman 2_page-0001 (1).webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 4,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/IMG_0381.PNG",
+      image: "/certificate/IMG_0381.webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 5,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/Certificate of Attendance (RH124-9.3)_page-0001.jpg",
+      image: "/certificate/Certificate of Attendance (RH124-9.3)_page-0001.webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 6,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/sertifikat_course_251_4255903_230225141030_page-0001.jpg",
+      image: "/certificate/sertifikat_course_251_4255903_230225141030_page-0001.webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 7,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/Syamil Athalla Rahman.png",
+      image: "/certificate/Syamil Athalla Rahman.webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 8,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/cyber_jawara.jpg",
+      image: "/certificate/cyber_jawara.webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 9,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/1751943963903_page-0001.jpg",
+      image: "/certificate/1751943963903_page-0001.webp",
       description: "Full Stack Development Certification"
     },
     {
       id: 10,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/cybersentrix.jpeg",
+      image: "/certificate/cybersentrix.webp",
       description: "Full Stack Development Certification"
     },
 
@@ -84,7 +84,7 @@ const Achievement = () => {
       id: 11,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/udemy.jpg",
+      image: "/certificate/udemy.webp",
       description: "Full Stack Development Certification"
     },
 
@@ -92,7 +92,7 @@ const Achievement = () => {
       id: 12,
       title: "Web Development Ex–cellence",
       date: "2024",
-      image: "/certificate/7.png",
+      image: "/certificate/7.webp",
       description: "Full Stack Development Certification"
     },
 
@@ -100,7 +100,7 @@ const Achievement = () => {
       id: 13,
       title: "Web Development Excellence",
       date: "2024",
-      image: "/certificate/digiup.jpg",
+      image: "/certificate/digiup.webp",
       description: "Full Stack Development Certification"
     },
 
@@ -108,7 +108,7 @@ const Achievement = () => {
       id: 14,
       title: "Cyber Security",
       date: "2024",
-      image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Basic Cyber Security untuk Siswa SMA_Sederajat_page-0001.jpg",
+      image: "/certificate/Sertifikat_SYAMIL ATHALLA RAHMAN_Basic Cyber Security untuk Siswa SMA_Sederajat_page-0001.webp",
       description: "Basic Cyber Security"
     }
   ];
