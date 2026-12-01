@@ -50,14 +50,14 @@ const Contact = ({ setActiveSection }) => {
       });
 
       if (res.ok) {
-        setStatus({ type: 'success', message: 'Pesan terkirim. Terima kasih!' });
+        setStatus({ type: 'success', message: 'Message sent. Thank you.' });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
         const data = await res.json().catch(() => ({}));
-        setStatus({ type: 'error', message: data.error || 'Gagal mengirim pesan.' });
+        setStatus({ type: 'error', message: data.error || 'Failed to send message.' });
       }
     } catch (err) {
-      setStatus({ type: 'error', message: 'Gagal mengirim pesan.' });
+      setStatus({ type: 'error', message: 'Failed to send message.' });
     } finally {
       setLoading(false);
     }
@@ -81,7 +81,7 @@ const Contact = ({ setActiveSection }) => {
               data-aos-delay="200"
               className="text-5xl font-bold text-white"
             >
-              Lets Work Together
+              Let&apos;s Work Together
             </h2>
           </div>
 
@@ -98,7 +98,7 @@ const Contact = ({ setActiveSection }) => {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full px-6 py-4 bg-zinc-900 border border-zinc-800 text-[#C3874C] placeholder-[#C3874C] focus:outline-none focus:border-[#C3874C] transition-colors"
+                className="w-full px-6 py-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-[#C3874C] transition-colors"
                 required
               />
               <input
@@ -107,7 +107,7 @@ const Contact = ({ setActiveSection }) => {
                 placeholder="Your Email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-6 py-4 bg-zinc-900 border border-zinc-800 text-[#C3874C] placeholder-[#C3874C] focus:outline-none focus:border-[#C3874C] transition-colors"
+                className="w-full px-6 py-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-[#C3874C] transition-colors"
                 required
               />
             </div>
@@ -118,7 +118,7 @@ const Contact = ({ setActiveSection }) => {
               placeholder="Subject"
               value={formData.subject}
               onChange={handleChange}
-              className="w-full px-6 py-4 bg-zinc-900 border border-zinc-800 text-[#C3874C] placeholder-[#C3874C] focus:outline-none focus:border-[#C3874C] transition-colors"
+              className="w-full px-6 py-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-[#C3874C] transition-colors"
               required
             />
 
@@ -128,7 +128,7 @@ const Contact = ({ setActiveSection }) => {
               value={formData.message}
               onChange={handleChange}
               rows="6"
-              className="w-full px-6 py-4 bg-zinc-900 border border-zinc-800 text-[#C3874C] placeholder-[#C3874C] focus:outline-none focus:border-[#C3874C] transition-colors resize-none"
+              className="w-full px-6 py-4 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder-zinc-500 focus:outline-none focus:border-[#C3874C] transition-colors resize-none"
               required
             ></textarea>
 
@@ -182,7 +182,7 @@ const Contact = ({ setActiveSection }) => {
 
               <button
                 type="submit"
-                className={`w-full px-6 py-4 font-medium tracking-wider transition-all ${
+                className={`w-full px-6 py-4 rounded-xl font-medium tracking-wider transition-colors active:scale-[0.99] ${
                   loading
                     ? 'bg-[#C3874C]/30 text-[#C3874C] btn-sending'
                     : status?.type === 'success'
@@ -203,7 +203,7 @@ const Contact = ({ setActiveSection }) => {
                   {status?.type === 'success' && (
                     <>
                       <Check className="w-5 h-5 check-animate" />
-                      <span>Message Sent!</span>
+                      <span>Message Sent</span>
                     </>
                   )}
                   {status?.type === 'error' && <span>{status.message}</span>}
@@ -222,7 +222,7 @@ const Contact = ({ setActiveSection }) => {
           data-aos-delay="150"
           className="container mx-auto max-w-6xl"
         >
-          <div className="flex flex-col items-center space-y-8  leading-[0.3]">
+          <div className="flex flex-col items-center space-y-8 leading-normal">
             {/* Logo/Brand */}
             <h3 className="text-2xl font-bold text-[#C3874C] tracking-wider">SATHALLA.</h3>
 

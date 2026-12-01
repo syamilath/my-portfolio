@@ -14,7 +14,7 @@ export default function ExpertiseSection() {
     {
       title: "Experience - Capture The Flag",
       subtitle: "Has participated in many CTF competitions",
-      date: "Juli 2023",
+      date: "July 2023",
       description:
         "To hone my skills in cybersecurity and gain experience, I actively participate in various cybersecurity competitions, such as Capture The Flag (CTF).",
     },
@@ -36,7 +36,7 @@ export default function ExpertiseSection() {
     {
       title: "Journey - SMKN 1 Cibinong",
       subtitle: "Majoring in network information systems and applications",
-      date: "Desember 2023",
+      date: "December 2023",
       description:
         "At SMKN 1 Cibinong, I studied Information Systems, Networking, and Applications for four years. During this time, I focused on exploring and developing my skills by trying out various fields within the world of technology.",
     },
@@ -221,19 +221,15 @@ export default function ExpertiseSection() {
                   <div className="relative z-10 flex-1 flex flex-col">
                     {/* Title Section */}
                     <div className="mb-6 text-center justify-center">
-                      <div className="inline-block px-4 py-2 mb-4">
-                        <button className="group relative w-auto overflow-hidden bg-white/10 backdrop-blur-2xl text-[#c3874c] px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.3)] hover:scale-[1.02]">
-                          <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12" />
-                          <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/10 to-transparent rounded-full" />
-                          <span className="relative z-10 drop-shadow-sm">
-                            {item.date}
-                          </span>
-                        </button>
+                      <div className="inline-block mb-4">
+                        <span className="inline-block font-mono bg-white/10 backdrop-blur-md text-[#C3874C] px-4 py-1.5 rounded-full text-xs font-medium border border-white/20">
+                          {item.date}
+                        </span>
                       </div>
                       <h2 className="text-3xl md:text-4xl font-bold text-[#C3874C] mb-3">
                         {item.title}
                       </h2>
-                      <p className="text-amber-600 font-medium text-white">
+                      <p className="font-medium text-zinc-300">
                         {item.subtitle}
                       </p>
                     </div>
@@ -298,10 +294,10 @@ export default function ExpertiseSection() {
         </div>
       </div>
 
-      {/* Scroll Indicator Animation */}
+      {/* Scroll Indicator */}
       {currentIndex < expertiseData.length - 1 && (
-        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown className="w-6 h-6 text-gray-400" />
+        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2">
+          <ChevronDown className="w-5 h-5 text-zinc-500" strokeWidth={1.75} />
         </div>
       )}
     </div>

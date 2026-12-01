@@ -6,7 +6,7 @@ import {
   useSpring,
   AnimatePresence,
 } from "motion/react";
-import { X, Github, ExternalLink, FileText } from "lucide-react";
+import { X, Github, ExternalLink, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 
 const springValues = {
   damping: 30,
@@ -167,7 +167,7 @@ function ProjectCard({
           style={{
             opacity: glowOpacity,
             boxShadow:
-              "0 0 40px rgba(195, 135, 76, 0.4), inset 0 0 30px rgba(195, 135, 76, 0.18)",
+              "0 0 24px rgba(195, 135, 76, 0.2), inset 0 0 18px rgba(195, 135, 76, 0.12)",
           }}
         />
       </motion.div>
@@ -380,10 +380,9 @@ export default function App() {
           <p
             data-aos="fade-up"
             data-aos-delay="200"
-            className="text-[#fff] text-lg md:text-xl"
+            className="text-zinc-300 text-lg md:text-xl"
           >
-            Just a simple example. There are still many things that need to be
-            improved.
+            Selected work in cybersecurity, server hardening, and web development
           </p>
         </div>
 
@@ -482,42 +481,20 @@ export default function App() {
                   selectedProject.images.length > 1 && (
                     <>
                       <button
+                        type="button"
                         onClick={handlePrevImage}
-                        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full transition-all hover:scale-110"
-                        style={{ background: "rgba(195, 135, 76, 0.3)" }}
+                        aria-label="Previous image"
+                        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full bg-[#C3874C]/30 hover:bg-[#C3874C]/50 active:scale-95 transition-[background-color,transform] duration-150"
                       >
-                        <svg
-                          className="w-6 h-6 text-white"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M15 19l-7-7 7-7"
-                          />
-                        </svg>
+                        <ChevronLeft className="w-6 h-6 text-white" strokeWidth={1.75} />
                       </button>
                       <button
+                        type="button"
                         onClick={handleNextImage}
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full transition-all hover:scale-110"
-                        style={{ background: "rgba(195, 135, 76, 0.3)" }}
+                        aria-label="Next image"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 p-2 rounded-full bg-[#C3874C]/30 hover:bg-[#C3874C]/50 active:scale-95 transition-[background-color,transform] duration-150"
                       >
-                        <svg
-                          className="w-6 h-6 text-white"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
+                        <ChevronRight className="w-6 h-6 text-white" strokeWidth={1.75} />
                       </button>
 
                       {/* Dot Indicators */}
